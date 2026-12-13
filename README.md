@@ -121,7 +121,8 @@ capture screen contents, or request Input Monitoring permission.
 swift test
 swift run CatchMouse
 ./scripts/build-universal.sh
-lipo dist/CatchMouse.app/Contents/MacOS/CatchMouse -verify_arch arm64 x86_64
+lipo dist/CatchMouse.app/Contents/MacOS/CatchMouse -verify_arch arm64
+lipo dist/CatchMouse.app/Contents/MacOS/CatchMouse -verify_arch x86_64
 codesign --verify --deep --strict dist/CatchMouse.app
 ```
 
@@ -135,6 +136,7 @@ can also open `Package.swift` in Xcode. Build output is ignored by Git.
 | `Tests/CatchMouseCoreTests/` | Navigation, persistence, and conflict regression tests |
 | `Tests/CatchMouseTests/` | Native hotkey registration, AppKit event dispatch, and shortcut recording tests |
 | `Resources/Info.plist` | New app identity and minimum macOS version |
+| `Resources/CatchMouse.svg` and `Resources/CatchMouse.icns` | Original launcher icon artwork and its multi-size macOS bundle resource |
 | `scripts/build-universal.sh` | Compile, combine, verify, sign, and package both architectures |
 | `scripts/package-release.sh` | Package an existing app as a DMG and ZIP and generate checksums |
 | `legacy/` | Original binary, excluded from the MIT license and new builds |

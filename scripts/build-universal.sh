@@ -11,11 +11,14 @@ app="dist/CatchMouse.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Resources/Info.plist "$app/Contents/Info.plist"
+icon=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$app/Contents/Info.plist")
+cp "Resources/$icon" "$app/Contents/Resources/"
 cp LICENSE "$app/Contents/Resources/LICENSE"
 arm_bin=$(swift build -c release --arch arm64 --scratch-path build/arm64 --show-bin-path)
 intel_bin=$(swift build -c release --arch x86_64 --scratch-path build/x86_64 --show-bin-path)
 lipo -create "$arm_bin/CatchMouse" "$intel_bin/CatchMouse" -output "$app/Contents/MacOS/CatchMouse"
-lipo "$app/Contents/MacOS/CatchMouse" -verify_arch arm64 x86_64
+lipo "$app/Contents/MacOS/CatchMouse" -verify_arch arm64
+lipo "$app/Contents/MacOS/CatchMouse" -verify_arch x86_64
 
 # Ad-hoc signing supports local use. Set SIGNING_IDENTITY to a Developer ID
 # Application identity to produce an archive suitable for notarization.

@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 # rebuilding it or replacing its signature.
 app="dist/CatchMouse.app"
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
-lipo "$app/Contents/MacOS/CatchMouse" -verify_arch arm64 x86_64
+lipo "$app/Contents/MacOS/CatchMouse" -verify_arch arm64
+lipo "$app/Contents/MacOS/CatchMouse" -verify_arch x86_64
 codesign --verify --deep --strict "$app"
 
 mkdir -p build

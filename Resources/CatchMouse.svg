@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#2488ff"/>
+      <stop offset=".55" stop-color="#244bd9"/>
+      <stop offset="1" stop-color="#261b88"/>
+    </linearGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#e0fffd"/>
+      <stop offset=".52" stop-color="#66fff1"/>
+      <stop offset="1" stop-color="#16c5ff"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".7" stop-color="#f4faff"/>
+      <stop offset="1" stop-color="#cee0ff"/>
+    </linearGradient>
+    <path id="base" d="M512 100H390C285 100 220 111 167 164S100 285 100 390V634C100 739 114 807 167 860S285 924 390 924H634C739 924 804 913 857 860S924 739 924 634V390C924 285 910 217 857 164S739 100 634 100Z"/>
+    <path id="cursor" d="M452 435Q443 410 469 419L812 554Q841 566 812 579L685 622L792 729Q806 743 792 757L752 797Q738 811 724 797L617 690L574 817Q562 846 549 817Z"/>
+  </defs>
+  <use href="#base" y="12" fill="#091448" opacity=".18"/>
+  <use href="#base" fill="url(#tile)" stroke="#142699" stroke-width="4"/>
+  <path d="M443 728A231 231 0 1 1 709 381" fill="none" stroke="#112076" stroke-opacity=".35" stroke-width="98" stroke-linecap="round" transform="translate(0 9)"/>
+  <path d="M443 728A231 231 0 1 1 709 381" fill="none" stroke="url(#halo)" stroke-width="98" stroke-linecap="round"/>
+  <use href="#cursor" y="14" fill="#0a1759" opacity=".5"/>
+  <use href="#cursor" fill="url(#arrow)"/>
+</svg>
