@@ -22,27 +22,38 @@ compiled Intel app; its source and artwork are not used by this version.
 - Shortcut conflict feedback and buttons to try moving the pointer immediately.
 - Native menu-bar controls, with no network service, account, or third-party dependency.
 
-## Download and install
+## Install
 
-**[Download CatchMouse for macOS](https://github.com/AugustoAleGon/CatchMouse/releases/latest/download/CatchMouse-universal.dmg)**
-or browse [all releases](https://github.com/AugustoAleGon/CatchMouse/releases).
-The universal DMG works on both Intel and Apple Silicon Macs running macOS 12 or
-later. You do not need to download this repository or install developer tools.
+Run this command in Terminal on **Intel or Apple Silicon Macs** running **macOS 12 Monterey or later**:
 
-1. Open `CatchMouse-universal.dmg`.
-2. Drag **CatchMouse** onto **Applications** in the disk image.
-3. Eject the disk image, quit any older CatchMouse, and open CatchMouse from Applications.
-4. Configure your display shortcuts. CatchMouse stays in the menu bar.
+```sh
+curl -fsSL https://raw.githubusercontent.com/AugustoAleGon/CatchMouse/main/scripts/install.sh | sh
+```
 
-The release is ad-hoc signed and **not notarized by Apple**. If macOS blocks the
-first launch because the developer cannot be verified, and you trust the download,
-try opening the installed app, then go to **System Settings → Privacy & Security →
-Open Anyway**. On macOS Monterey, use **System Preferences → Security & Privacy →
-General**. See [Apple's instructions](https://support.apple.com/en-us/102445).
+The installer resolves the latest GitHub release tag, downloads `SHA256SUMS.txt`
+and the universal app archive over HTTPS (with automatic retries on transient
+errors), verifies the SHA-256 checksum and code signature, quits any running
+CatchMouse, installs `CatchMouse.app` to `/Applications`, and opens it.
+You do not need to clone this repository or install developer tools.
 
-A ZIP of the same app and `SHA256SUMS.txt` are also available on each release.
-To verify the downloads, save all three release assets in one folder and run
-`shasum -a 256 -c SHA256SUMS.txt` from that folder.
+Optional flags (pass after `sh -s --`):
+
+```sh
+# Install to ~/Applications without administrator privileges
+curl -fsSL https://raw.githubusercontent.com/AugustoAleGon/CatchMouse/main/scripts/install.sh | sh -s -- --dir "$HOME/Applications"
+
+# Install a specific version without launching it
+curl -fsSL https://raw.githubusercontent.com/AugustoAleGon/CatchMouse/main/scripts/install.sh | sh -s -- --version v2.0.0 --no-open
+```
+
+Releases are ad-hoc signed and **not notarized by Apple**. If macOS blocks the
+first launch because the developer cannot be verified, and you trust the release,
+open **System Settings → Privacy & Security → Open Anyway** (on macOS Monterey,
+**System Preferences → Security & Privacy → General**). See
+[Apple's instructions](https://support.apple.com/en-us/102445).
+
+Manual ZIP, DMG, and `SHA256SUMS.txt` downloads are also available on
+[GitHub Releases](https://github.com/AugustoAleGon/CatchMouse/releases).
 
 ## Build from source
 
@@ -137,6 +148,8 @@ can also open `Package.swift` in Xcode. Build output is ignored by Git.
 | `Tests/CatchMouseTests/` | Native hotkey registration, AppKit event dispatch, and shortcut recording tests |
 | `Resources/Info.plist` | New app identity and minimum macOS version |
 | `Resources/CatchMouse.svg` and `Resources/CatchMouse.icns` | Original launcher icon artwork and its multi-size macOS bundle resource |
+| `scripts/install.sh` | Download, verify, and install the latest universal release via `curl \| sh` |
+| `scripts/test-install.sh` | End-to-end tests for the `curl` installer (retries, 404s, checksums, upgrades) |
 | `scripts/build-universal.sh` | Compile, combine, verify, sign, and package both architectures |
 | `scripts/package-release.sh` | Package an existing app as a DMG and ZIP and generate checksums |
 | `legacy/` | Original binary, excluded from the MIT license and new builds |
@@ -157,8 +170,8 @@ git push origin v2.0.0
 
 The **Publish macOS release** workflow checks that the tag matches the app version,
 runs the tests, builds the universal app, and publishes a GitHub release with the
-DMG, ZIP, checksums, and installation instructions. The download link above always
-points to the latest release. Releases use ad-hoc signing; Developer ID signing and
+ZIP, DMG, checksums, and installation instructions. The `curl` install command above
+always installs the latest release. Releases use ad-hoc signing; Developer ID signing and
 notarization require your own Apple credentials, as described below.
 
 To retry a failed release, rerun its workflow or dispatch it with the existing tag
