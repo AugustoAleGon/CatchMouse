@@ -16,6 +16,8 @@ jobs:
         run: swift test
       - name: Build and verify Intel + Apple Silicon
         run: ./scripts/build-universal.sh
+      - name: Verify curl installer script
+        run: ./scripts/test-install.sh
       - uses: actions/upload-artifact@v4
         with:
           name: CatchMouse-universal
